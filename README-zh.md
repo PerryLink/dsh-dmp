@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dmp-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-dmp-hero-zh-light.webp" width="100%" alt="dsh-dmp 配图：一份数据管理计划对照自身章节被检查 —— missing_sharing 记为 error，2 年保存期低于 5 年默认下限，存储章节从未提到备份；右侧是 complete: false、coverage: 0.9 与 retentionYears: 2">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-hero-zh-light.webp" width="100%" alt="dsh-dmp 配图：一份数据管理计划对照自身章节被检查 —— missing_sharing 记为 error，2 年保存期低于 5 年默认下限，存储章节从未提到备份；右侧是 complete: false、coverage: 0.9 与 retentionYears: 2">
 </picture>
 
 # dsh-dmp
@@ -29,8 +29,8 @@
 - **`dmp_export`** — Markdown（身份信息、数据集表、章节、问题表）+ JSON 检查结果 + SARIF 2.1.0。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dmp-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-dmp-flow-v5-light.svg" width="100%" alt="dsh-dmp 结构图：dmp_scaffold 返回十个提示语章节，dmp_check 补充完整性与一致性检查（缺章节、保存期低于下限、有存储无备份、个人数据开放共享等），dmp_export 把计划渲染为 Markdown，并给出 JSON 检查结果与 SARIF 2.1.0；图内标签就是真实的工具名与检查名">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-flow-v5-light.svg" width="100%" alt="dsh-dmp 结构图：dmp_scaffold 返回十个提示语章节，dmp_check 补充完整性与一致性检查（缺章节、保存期低于下限、有存储无备份、个人数据开放共享等），dmp_export 把计划渲染为 Markdown，并给出 JSON 检查结果与 SARIF 2.1.0；图内标签就是真实的工具名与检查名">
 </picture>
 
 *结构：脚手架 → 检查 → 导出；`check` 与 SARIF 日志是两条输出，每条 issue 都是完整性与一致性发现，而不是资助方认证。图内只有工具名与检查名，五语共用同一张结构图。*
@@ -116,7 +116,7 @@ dsh --profile <name> --dump-config | grep dsh-dmp
 
 ## 评测
 
-![dsh-dmp 测试：计划/检查 spec 的真实运行 —— 九个用例覆盖十节脚手架、保存期解析、完整计划、缺失章节与开放共享冲突](docs/assets/dsh-dmp-demo.gif)
+![dsh-dmp 测试：计划/检查 spec 的真实运行 —— 九个用例覆盖十节脚手架、保存期解析、完整计划、缺失章节与开放共享冲突](https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-demo.gif)
 
 *动图是 `pnpm exec vitest run test/plan.spec.ts` 的 verbose 真实输出，跑在计划 fixture 上（不联网；2026-11-21 复跑）。终端字体没有对勾字形，因此省去了通过标记；用例名与汇总行均为原样。*
 

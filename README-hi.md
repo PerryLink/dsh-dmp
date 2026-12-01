@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dmp-hero-en-dark.webp">
-  <img src="docs/assets/dsh-dmp-hero-en-light.webp" width="100%" alt="dsh-dmp: एक डेटा-प्रबंधन योजना जो अपने ही खंडों के विरुद्ध जाँची गई है — missing_sharing error है, 2 वर्ष की retention 5 वर्ष के डिफ़ॉल्ट न्यूनतम से नीचे है, और storage में backup का कहीं उल्लेख नहीं है; दाईं ओर complete: false, coverage: 0.9 और retentionYears: 2 दिखाए गए हैं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-hero-en-light.webp" width="100%" alt="dsh-dmp: एक डेटा-प्रबंधन योजना जो अपने ही खंडों के विरुद्ध जाँची गई है — missing_sharing error है, 2 वर्ष की retention 5 वर्ष के डिफ़ॉल्ट न्यूनतम से नीचे है, और storage में backup का कहीं उल्लेख नहीं है; दाईं ओर complete: false, coverage: 0.9 और retentionYears: 2 दिखाए गए हैं">
 </picture>
 
 # dsh-dmp
@@ -29,8 +29,8 @@
 - **`dmp_export`** — Markdown (पहचान, dataset तालिका, खंड, समस्या तालिका) + JSON जाँच + SARIF 2.1.0।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dmp-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-dmp-flow-v5-light.svg" width="100%" alt="dsh-dmp संरचना: dmp_scaffold दस prompt-भरे खंड लौटाता है, dmp_check पूर्णता और संगति की समस्याएँ जोड़ता है जैसे अनुपस्थित खंड, न्यूनतम से नीचे retention, backup के बिना भंडारण और व्यक्तिगत डेटा का खुला साझाकरण, और dmp_export योजना को Markdown के रूप में JSON जाँच और SARIF 2.1.0 के साथ प्रस्तुत करता है; आरेख के लेबल असली टूल और जाँच नाम हैं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-flow-v5-light.svg" width="100%" alt="dsh-dmp संरचना: dmp_scaffold दस prompt-भरे खंड लौटाता है, dmp_check पूर्णता और संगति की समस्याएँ जोड़ता है जैसे अनुपस्थित खंड, न्यूनतम से नीचे retention, backup के बिना भंडारण और व्यक्तिगत डेटा का खुला साझाकरण, और dmp_export योजना को Markdown के रूप में JSON जाँच और SARIF 2.1.0 के साथ प्रस्तुत करता है; आरेख के लेबल असली टूल और जाँच नाम हैं">
 </picture>
 
 *संरचना: scaffold → जाँच → निर्यात; `check` और SARIF लॉग दो आउटपुट हैं, और हर समस्या पूर्णता/संगति की जाँच है, funder का प्रमाणन नहीं। आरेख के टोकन लेबल असली टूल और जाँच नाम हैं, इसलिए वही चित्र पाँचों भाषाओं के लिए काम करता है।*
@@ -116,7 +116,7 @@ dsh --profile <name> --dump-config | grep dsh-dmp
 
 ## मूल्यांकन
 
-![dsh-dmp परीक्षण: plan/check spec का असली रन — नौ मामले जो दस-खंड scaffold, retention पार्सिंग, पूर्ण योजना, अनुपस्थित खंड और खुले साझाकरण के टकराव को कवर करते हैं](docs/assets/dsh-dmp-demo.gif)
+![dsh-dmp परीक्षण: plan/check spec का असली रन — नौ मामले जो दस-खंड scaffold, retention पार्सिंग, पूर्ण योजना, अनुपस्थित खंड और खुले साझाकरण के टकराव को कवर करते हैं](https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-demo.gif)
 
 *एनिमेटेड: plan fixtures पर `pnpm exec vitest run test/plan.spec.ts` का असली verbose आउटपुट (कोई नेटवर्क नहीं; 2026-11-21 को दोबारा चलाया गया)। टर्मिनल फ़ॉन्ट में चेक-मार्क ग्लिफ़ न होने के कारण pass चिह्न हटाए गए हैं; केस नाम और सारांश पंक्तियाँ ज्यों की त्यों हैं।*
 

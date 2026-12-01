@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dmp-hero-en-dark.webp">
-  <img src="docs/assets/dsh-dmp-hero-en-light.webp" width="100%" alt="dsh-dmp: a data-management plan checked against its own sections — missing_sharing is an error, retention of 2 years is below the 5-year default, and storage never mentions backup; complete: false, coverage: 0.9 and retentionYears: 2 are shown on the right">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-hero-en-light.webp" width="100%" alt="dsh-dmp: a data-management plan checked against its own sections — missing_sharing is an error, retention of 2 years is below the 5-year default, and storage never mentions backup; complete: false, coverage: 0.9 and retentionYears: 2 are shown on the right">
 </picture>
 
 # dsh-dmp
@@ -31,8 +31,8 @@ Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
 - **`dmp_export`** — Markdown (identity, dataset table, sections, issue table) + JSON check + SARIF 2.1.0.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dmp-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-dmp-flow-v5-light.svg" width="100%" alt="dsh-dmp structure: dmp_scaffold returns ten prompt-filled sections, dmp_check adds completeness and consistency issues such as missing sections, retention below the minimum, storage without backup and open sharing of personal data, and dmp_export renders the plan as Markdown with a JSON check and SARIF 2.1.0; the labels inside the diagram are the real tool and check names">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-flow-v5-light.svg" width="100%" alt="dsh-dmp structure: dmp_scaffold returns ten prompt-filled sections, dmp_check adds completeness and consistency issues such as missing sections, retention below the minimum, storage without backup and open sharing of personal data, and dmp_export renders the plan as Markdown with a JSON check and SARIF 2.1.0; the labels inside the diagram are the real tool and check names">
 </picture>
 
 *Structure: scaffold → check → export; `check` and the SARIF log are the two outputs, and every issue is a completeness/consistency finding rather than funder certification. The token labels inside the diagram are the real tool and check names, so the same picture serves all five languages.*
@@ -118,7 +118,7 @@ dsh --profile <name> --dump-config | grep dsh-dmp
 
 ## Evaluation
 
-![dsh-dmp tests: a real run of the plan/check spec — nine cases covering the ten-section scaffold, retention parsing, a complete plan, missing sections and the open-sharing conflict](docs/assets/dsh-dmp-demo.gif)
+![dsh-dmp tests: a real run of the plan/check spec — nine cases covering the ten-section scaffold, retention parsing, a complete plan, missing sections and the open-sharing conflict](https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-demo.gif)
 
 *Animated: the real verbose `pnpm exec vitest run test/plan.spec.ts` output over the plan fixtures (no network; re-run 2026-11-21). The pass markers are omitted because the terminal font has no check-mark glyph; the case names and the summary lines are verbatim.*
 

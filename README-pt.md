@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dmp-hero-en-dark.webp">
-  <img src="docs/assets/dsh-dmp-hero-en-light.webp" width="100%" alt="dsh-dmp: um plano de gestão de dados confrontado com suas próprias seções — missing_sharing é erro, uma retenção de 2 anos fica abaixo do mínimo padrão de 5 e o armazenamento nunca menciona backup; à direita aparecem complete: false, coverage: 0.9 e retentionYears: 2">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-hero-en-light.webp" width="100%" alt="dsh-dmp: um plano de gestão de dados confrontado com suas próprias seções — missing_sharing é erro, uma retenção de 2 anos fica abaixo do mínimo padrão de 5 e o armazenamento nunca menciona backup; à direita aparecem complete: false, coverage: 0.9 e retentionYears: 2">
 </picture>
 
 # dsh-dmp
@@ -29,8 +29,8 @@
 - **`dmp_export`** — Markdown (identidade, tabela de conjuntos de dados, seções, tabela de problemas) + verificação JSON + SARIF 2.1.0.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dmp-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-dmp-flow-v5-light.svg" width="100%" alt="dsh-dmp estrutura: dmp_scaffold devolve dez seções com prompts, dmp_check acrescenta problemas de completude e consistência como seções ausentes, retenção abaixo do mínimo, armazenamento sem backup e compartilhamento aberto de dados pessoais, e dmp_export renderiza o plano como Markdown com uma verificação JSON e SARIF 2.1.0; os rótulos do diagrama são os nomes reais de ferramentas e verificações">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-flow-v5-light.svg" width="100%" alt="dsh-dmp estrutura: dmp_scaffold devolve dez seções com prompts, dmp_check acrescenta problemas de completude e consistência como seções ausentes, retenção abaixo do mínimo, armazenamento sem backup e compartilhamento aberto de dados pessoais, e dmp_export renderiza o plano como Markdown com uma verificação JSON e SARIF 2.1.0; os rótulos do diagrama são os nomes reais de ferramentas e verificações">
 </picture>
 
 *Estrutura: estrutura → verificação → exportação; `check` e o log SARIF são as duas saídas, e cada problema é uma verificação de completude/consistência, não uma certificação do financiador. Os rótulos de token dentro do diagrama são os nomes reais de ferramentas e verificações, então a mesma imagem serve aos cinco idiomas.*
@@ -116,7 +116,7 @@ dsh --profile <name> --dump-config | grep dsh-dmp
 
 ## Avaliação
 
-![dsh-dmp testes: uma execução real da spec de plano/verificação — nove casos cobrindo a estrutura de dez seções, a análise de retenção, um plano completo, seções ausentes e o conflito de compartilhamento aberto](docs/assets/dsh-dmp-demo.gif)
+![dsh-dmp testes: uma execução real da spec de plano/verificação — nove casos cobrindo a estrutura de dez seções, a análise de retenção, um plano completo, seções ausentes e o conflito de compartilhamento aberto](https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-demo.gif)
 
 *Animado: a saída verbose real de `pnpm exec vitest run test/plan.spec.ts` sobre os fixtures do plano (sem rede; reexecutado em 2026-11-21). As marcas de aprovação foram omitidas porque a fonte do terminal não tem o glifo de check; os nomes dos casos e as linhas de resumo são literais.*
 
