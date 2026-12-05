@@ -7,13 +7,13 @@
 
 # dsh-dmp
 
-当前版本 `0.1.4`。
+当前版本 `0.1.5`。
 
 **A data-management plan that says where the data lives, who can touch it, and what happens after the grant ends.**
 
 *Ten-section scaffold with prompts, completeness and consistency checks (personal data vs open sharing, retention minimum, backup, repository/licence/DOI), and a Markdown export you can paste into the funder's form.*
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [简体中文](README.zh.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

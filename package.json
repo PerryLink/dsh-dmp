@@ -1,6 +1,6 @@
 {
   "name": "dsh-dmp",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Data-management-plan tooling for DeepSeek Harness: a ten-section scaffold with prompts, completeness/consistency checks (datasets, personal data, open-sharing conflicts, retention minimum, backup, repository/license/DOI, contact), Markdown/JSON/SARIF export. Checks are internal consistency checks, not funder-template certification; no network, no file writes.",
   "author": "PerryLink contributors",
   "repository": {
@@ -67,9 +67,9 @@
   },
   "dependencies": {},
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.1.0",
-    "@deepseek-ai/dsh-tools": "0.2.2-rc.4",
-    "@deepseek-ai/schemastery": "~3.19.0",
+    "@deepseek-ai/cordis": "4.2.0-alpha.3",
+    "@deepseek-ai/dsh-tools": "0.2.3-alpha.4",
+    "@deepseek-ai/schemastery": "3.20.0-alpha.3",
     "@perrylink/dsh-research-core": "file:../dsh-research-core",
     "@types/node": "^22.20.5",
     "typescript": "^5.9.0",
