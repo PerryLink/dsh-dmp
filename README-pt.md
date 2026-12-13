@@ -116,7 +116,7 @@ dsh --profile <name> --dump-config | grep dsh-dmp
 
 ## Avaliação
 
-![dsh-dmp testes: uma execução real da spec de plano/verificação — nove casos cobrindo a estrutura de dez seções, a análise de retenção, um plano completo, seções ausentes e o conflito de compartilhamento aberto](https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-demo.gif)
+![dsh-dmp testes: uma mockup ilustrativo (saída real renderizada) da spec de plano/verificação — nove casos cobrindo a estrutura de dez seções, a análise de retenção, um plano completo, seções ausentes e o conflito de compartilhamento aberto](https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-demo.gif)
 
 *Animado: a saída verbose real de `pnpm exec vitest run test/plan.spec.ts` sobre os fixtures do plano (sem rede; reexecutado em 2026-11-21). As marcas de aprovação foram omitidas porque a fonte do terminal não tem o glifo de check; os nomes dos casos e as linhas de resumo são literais.*
 

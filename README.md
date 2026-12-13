@@ -7,7 +7,7 @@
 
 # dsh-dmp
 
-当前版本 `0.1.8`。
+当前版本 `0.1.9`。
 
 **A data-management plan that says where the data lives, who can touch it, and what happens after the grant ends.**
 
@@ -119,6 +119,8 @@ dsh --profile <name> --dump-config | grep dsh-dmp
 ## Evaluation
 
 ![dsh-dmp tests: a real run of the plan/check spec — nine cases covering the ten-section scaffold, retention parsing, a complete plan, missing sections and the open-sharing conflict](https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *Animated: the real verbose `pnpm exec vitest run test/plan.spec.ts` output over the plan fixtures (no network; re-run 2026-11-21). The pass markers are omitted because the terminal font has no check-mark glyph; the case names and the summary lines are verbatim.*
 

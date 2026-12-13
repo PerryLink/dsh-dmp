@@ -116,7 +116,7 @@ dsh --profile <name> --dump-config | grep dsh-dmp
 
 ## Evaluación
 
-![dsh-dmp pruebas: una ejecución real de la spec de plan/comprobación — nueve casos que cubren el andamiaje de diez secciones, el análisis de retención, un plan completo, secciones ausentes y el conflicto de compartir en abierto](https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-demo.gif)
+![dsh-dmp pruebas: una mockup ilustrativo (salida real renderizada) de la spec de plan/comprobación — nueve casos que cubren el andamiaje de diez secciones, el análisis de retención, un plan completo, secciones ausentes y el conflicto de compartir en abierto](https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-demo.gif)
 
 *Animado: la salida verbose real de `pnpm exec vitest run test/plan.spec.ts` sobre los fixtures del plan (sin red; reejecutado el 2026-11-21). Se omiten las marcas de aprobado porque la fuente del terminal no tiene el glifo de la marca de verificación; los nombres de los casos y las líneas de resumen son literales.*
 

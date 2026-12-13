@@ -116,7 +116,7 @@ dsh --profile <name> --dump-config | grep dsh-dmp
 
 ## मूल्यांकन
 
-![dsh-dmp परीक्षण: plan/check spec का असली रन — नौ मामले जो दस-खंड scaffold, retention पार्सिंग, पूर्ण योजना, अनुपस्थित खंड और खुले साझाकरण के टकराव को कवर करते हैं](https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-demo.gif)
+![dsh-dmp परीक्षण: plan/check spec का इलस्ट्रेटिव मॉकअप — नौ मामले जो दस-खंड scaffold, retention पार्सिंग, पूर्ण योजना, अनुपस्थित खंड और खुले साझाकरण के टकराव को कवर करते हैं](https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-demo.gif)
 
 *एनिमेटेड: plan fixtures पर `pnpm exec vitest run test/plan.spec.ts` का असली verbose आउटपुट (कोई नेटवर्क नहीं; 2026-11-21 को दोबारा चलाया गया)। टर्मिनल फ़ॉन्ट में चेक-मार्क ग्लिफ़ न होने के कारण pass चिह्न हटाए गए हैं; केस नाम और सारांश पंक्तियाँ ज्यों की त्यों हैं।*
 
