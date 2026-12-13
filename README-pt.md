@@ -7,6 +7,8 @@
 
 # dsh-dmp
 
+Versão atual `0.1.10`.
+
 **Um plano de gestão de dados que diz onde os dados vivem, quem pode mexer neles e o que acontece quando o financiamento termina.**
 
 *Estrutura de dez seções com prompts, verificações de completude e consistência (dados pessoais versus compartilhamento aberto, retenção mínima, backup, repositório/licença/DOI) e uma exportação Markdown que você pode colar no formulário do financiador.*

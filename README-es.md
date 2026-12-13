@@ -7,6 +7,8 @@
 
 # dsh-dmp
 
+Versión actual `0.1.10`.
+
 **Un plan de gestión de datos que dice dónde viven los datos, quién puede tocarlos y qué pasa cuando termina la subvención.**
 
 *Andamiaje de diez secciones con indicaciones, comprobaciones de completitud y coherencia (datos personales frente a compartir en abierto, retención mínima, copia de seguridad, repositorio/licencia/DOI), y una exportación Markdown que puedes pegar en el formulario del financiador.*

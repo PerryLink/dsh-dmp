@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: the version line now matches `package.json` (0.1.10). The main README still declared 0.1.9 (with a Chinese phrase in the English README) and only the main README carried a version line; all five now state 0.1.10 in their own language. No code/API change.
+
 ## [0.1.10] - 2026-12-13
 
 ### Changed
