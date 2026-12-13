@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-hero-en-light.webp" width="100%" alt="dsh-dmp: un plan de gestión de datos contrastado con sus propias secciones — missing_sharing es error, una retención de 2 años está por debajo del mínimo predeterminado de 5, y el almacenamiento nunca menciona copia de seguridad; a la derecha se muestran complete: false, coverage: 0.9 y retentionYears: 2">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-dmp: la llamada dmp_export expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): la interfaz web renderiza el resultado de la herramienta <code>dmp_export</code> — el plan editado como entrada y la exportación Markdown real como salida, cuya tabla Issues marca <code>missing_sharing</code> como error y <code>retention_below_minimum</code> / <code>storage_without_backup</code> como avisos (cobertura 90%, complete: no, retención: 2 años). La sesión es un fixture v4 validado por el host y construido con la salida real, no un mockup.</sub>
 
 # dsh-dmp
 
-Versión actual `0.1.10`.
+Versión actual `0.1.11`.
 
 **Un plan de gestión de datos que dice dónde viven los datos, quién puede tocarlos y qué pasa cuando termina la subvención.**
 
@@ -125,6 +124,8 @@ dsh --profile <name> --dump-config | grep dsh-dmp
 **15 pruebas**: andamiaje (10 secciones con indicaciones), análisis de retención (años, 年 chino, meses, no analizable), plan completo aceptado, secciones/retención/copia de seguridad ausentes marcadas, conflicto de compartir en abierto datos personales, una publicación en revista que no se confunde con compartir en abierto, andamiajes solo con indicaciones que no cuentan como completos, campos de conjunto de datos/contacto vacíos tratados como ausentes, protecciones ante planes malformados y anulación de retención, esquemas de herramientas, scaffold→check→export de extremo a extremo, ramas de fallo y contrato del paquete.
 
 No se declara ningún benchmark: son comprobaciones estructurales sobre un documento JSON, fijadas por fixtures.
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, <code>docs/assets/dsh-dmp-tool-card-2026-12-13.png</code>: la sesión fixture se construye a partir de la salida real de la herramienta con <code>make-session.mjs</code>, se valida con el lector v4 del host, la renderiza la interfaz web de DSH <code>dsh-v0.3.0-rc.1</code> en un <code>DSH_HOME</code> aislado y se captura con Playwright a 1440×900 (2026-12-13; tubería de captura: <a href="https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md"><code>00-live/fleet-2026-12-13/assets/toolview-capture/README.md</code></a>). La base de la entrada construida queda registrada en <code>capture.json</code> en <code>input_constructed</code>/<code>input_construction</code>; los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en <code>docs/assets/</code> para enlaces externos.
 
 ## Limitaciones conocidas (v0.1)
 

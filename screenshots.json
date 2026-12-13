@@ -1,0 +1,34 @@
+[
+  {
+    "path": "docs/assets/dsh-dmp-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-dmp real tool-result card: the dmp_export call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the dmp_export tool result from a fixture session built with the plugin's real outputs — dmp_scaffold on a synthetic project identity and two datasets (10 prompt sections), dmp_check after nine sections were filled (incomplete, coverage 90%, 1 error: missing_sharing; 3 warnings/info: retention below the 5-year default, storage without backup, one dataset without a persistent id), then dmp_export rendering the plan and its issue table as Markdown with SARIF. Input is constructed (no samples/quickstart in the repo); output is the real render text. Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T14:01:53.983Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-v/toolview-dmp-20261213/session.v4.jsonl",
+    "session_fixture_sha256": "4610c98ec93be6ff5fc312c76eaf3002f3c07789200d572c21a90f20ef476381",
+    "session_id": "toolview-dmp-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-v/scripts/capture-real-v4.mjs <token-url-file> toolview-dmp-20261213 dmp_export docs/assets/dsh-dmp-tool-card-2026-12-13.png capture-facts.json 输出bottom150",
+    "selectors": {
+      "tool_card": "[data-tool=\"dmp_export\"]",
+      "card_state_ok": "[data-tool=\"dmp_export\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"dmp_export\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 3 real tool calls (dmp_scaffold → dmp_check → dmp_export); the capture expands the third, [data-tool=\"dmp_export\"]",
+      "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具\") is expanded",
+      "card innerText contains \"dmp_export\", the plan input (Coastal wetland carbon-flux and vegetation survey) and the Issues table with missing_sharing / retention_below_minimum / storage_without_backup",
+      "output section is the tool's real render() text (the exported Markdown): coverage 90%, complete: no, retention: 2 years",
+      "the same fixture session contains the real outputs \"dmp_scaffold: ... 10 section prompts ready\" and \"dmp_check: incomplete; coverage 90%; 1 error(s), 3 warning/info\"",
+      "the tool output was captured with the card's output block scrolled to the Issues table (card framing only, no content change)",
+      "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+    ],
+    "image_sha256": "d99e43cefd7c8386fc90129f59473d0179761c28cd0d37c16d299635673a9575",
+    "image_bytes": 112091
+  }
+]

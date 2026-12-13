@@ -6,6 +6,12 @@
 
 - Docs: the version line now matches `package.json` (0.1.10). The main README still declared 0.1.9 (with a Chinese phrase in the English README) and only the main README carried a version line; all five now state 0.1.10 in their own language. No code/API change.
 
+## [0.1.11] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-dmp-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `dmp_export` output: the edited plan exported as Markdown, with the Issues table flagging `missing_sharing` as an error and `retention_below_minimum` / `storage_without_backup` as warnings (coverage 90%, complete: no, retention: 2 years). The plan input is constructed in the capture script (this repo ships no samples/quickstart); the output is the real render text. `capture.json` and `screenshots.json` (both new) record the capture as `real: true` with the session fixture, generation command, selectors, assertions, sha256 and the `input_constructed` basis. README version lines synced to 0.1.11. Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.1.10] - 2026-12-13
 
 ### Changed

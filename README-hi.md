@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-hero-en-light.webp" width="100%" alt="dsh-dmp: एक डेटा-प्रबंधन योजना जो अपने ही खंडों के विरुद्ध जाँची गई है — missing_sharing error है, 2 वर्ष की retention 5 वर्ष के डिफ़ॉल्ट न्यूनतम से नीचे है, और storage में backup का कहीं उल्लेख नहीं है; दाईं ओर complete: false, coverage: 0.9 और retentionYears: 2 दिखाए गए हैं">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-tool-card-2026-12-13.png" width="100%" alt="dsh-dmp का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में dmp_export कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): Web UI <code>dmp_export</code> टूल-परिणाम को रेंडर करता है — इनपुट में संपादित plan ऑब्जेक्ट और आउटपुट में टूल का वास्तविक Markdown निर्यात, जिसकी Issues तालिका <code>missing_sharing</code> को error तथा <code>retention_below_minimum</code> / <code>storage_without_backup</code> को warning बताती है (coverage 90%, complete: no, अवधारण 2 वर्ष)। सत्र टूल के वास्तविक आउटपुट से बना होस्ट-सत्यापित v4 fixture है, कोई mockup नहीं।</sub>
 
 # dsh-dmp
 
-वर्तमान संस्करण `0.1.10`।
+वर्तमान संस्करण `0.1.11`।
 
 **एक डेटा-प्रबंधन योजना जो बताती है कि डेटा कहाँ रहता है, उसे कौन छू सकता है, और अनुदान समाप्त होने के बाद क्या होता है।**
 
@@ -125,6 +124,8 @@ dsh --profile <name> --dump-config | grep dsh-dmp
 **15 परीक्षण**: scaffold (10 prompt खंड), retention पार्सिंग (वर्ष, चीनी 年, महीने, अपार्सेबल), पूर्ण योजना स्वीकृत, अनुपस्थित खंड/retention/backup चिह्नित, व्यक्तिगत डेटा के खुले साझाकरण का टकराव, पत्रिका प्रकाशन को खुला साझाकरण न समझना, केवल-prompt scaffold को अपूर्ण गिनना, खाली dataset फ़ील्ड/संपर्क को अनुपस्थित मानना, विकृत योजना और retention-override गार्ड, टूल स्कीमा, scaffold→check→export end to end, विफलता शाखाएँ, पैकेज अनुबंध।
 
 कोई benchmark का दावा नहीं: ये JSON दस्तावेज़ पर संरचनात्मक जाँचें हैं, fixtures से स्थिर की गईं।
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, <code>docs/assets/dsh-dmp-tool-card-2026-12-13.png</code>: सत्र fixture टूल के वास्तविक आउटपुट से <code>make-session.mjs</code> द्वारा बनाया गया, होस्ट के v4 रीडर से सत्यापित, अलग <code>DSH_HOME</code> में DSH <code>dsh-v0.3.0-rc.1</code> Web UI द्वारा रेंडर और Playwright से 1440×900 पर कैप्चर किया गया (2026-12-13; कैप्चर पाइपलाइन: <a href="https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md"><code>00-live/fleet-2026-12-13/assets/toolview-capture/README.md</code></a>)। निर्मित इनपुट का आधार <code>capture.json</code> के <code>input_constructed</code>/<code>input_construction</code> फ़ील्ड में दर्ज है; पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए <code>docs/assets/</code> में बने रहते हैं।
 
 ## ज्ञात सीमाएँ (v0.1)
 

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-hero-zh-light.webp" width="100%" alt="dsh-dmp 配图：一份数据管理计划对照自身章节被检查 —— missing_sharing 记为 error，2 年保存期低于 5 年默认下限，存储章节从未提到备份；右侧是 complete: false、coverage: 0.9 与 retentionYears: 2">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-tool-card-2026-12-13.png" width="100%" alt="dsh-dmp 真实工具结果卡片：DeepSeek Harness Web UI 中 dmp_export 工具调用展开后的输入参数与真实输出">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>dmp_export</code> 工具结果的真实渲染——输入是编辑后的计划对象，输出是工具真实返回的 Markdown 导出，其 Issues 表把 <code>missing_sharing</code> 记为 error，把 <code>retention_below_minimum</code> / <code>storage_without_backup</code> 记为 warning（coverage 90%，complete: no，保存期 2 年）。会话由工具真实输出构造成宿主校验通过的 v4 fixture，非示意图。</sub>
 
 # dsh-dmp
 
-当前版本 `0.1.10`。
+当前版本 `0.1.11`。
 
 **一份说得清数据放在哪里、谁能动、资助结束后如何处置的数据管理计划。**
 
@@ -127,6 +126,8 @@ dsh --profile <name> --dump-config | grep dsh-dmp
 **15 个测试**：脚手架（10 个提示章节）、保存期解析（年、中文“年”、月、无法解析）、完整计划被接受、缺失章节/保存期/备份被标记、个人数据开放共享冲突、期刊论文不被误判为开放共享、只有提示语的脚手架不计为完整、空的数据集字段/联系人视为缺失、畸形计划与保存期覆盖参数的防护、工具 schema、scaffold→check→export 端到端、失败分支、包契约。
 
 不宣称任何基准成绩：这些是对一份 JSON 文档的结构性检查，由 fixture 固定。
+
+README 的 hero 已换成**真实工具结果截图** <code>docs/assets/dsh-dmp-tool-card-2026-12-13.png</code>：会话 fixture 由工具的真实输出经 <code>make-session.mjs</code> 构造并通过宿主 v4 读取器校验，再由隔离 <code>DSH_HOME</code> 中的 DSH <code>dsh-v0.3.0-rc.1</code> Web UI 渲染、Playwright 以 1440×900 截图（2026-12-13；采集管线见 <a href="https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md"><code>00-live/fleet-2026-12-13/assets/toolview-capture/README.md</code></a>）。输入构造依据记录在 <code>capture.json</code> 的 <code>input_constructed</code>/<code>input_construction</code> 字段；旧的可视素材（原 hero、结构图、演示 GIF）保留在 <code>docs/assets/</code> 供外链使用。
 
 ## 已知限制（v0.1）
 

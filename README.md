@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-hero-en-light.webp" width="100%" alt="dsh-dmp: a data-management plan checked against its own sections — missing_sharing is an error, retention of 2 years is below the 5-year default, and storage never mentions backup; complete: false, coverage: 0.9 and retentionYears: 2 are shown on the right">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-dmp/main/docs/assets/dsh-dmp-tool-card-2026-12-13.png" width="100%" alt="dsh-dmp real tool-result card: the dmp_export call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering the <code>dmp_export</code> tool result — the edited plan object as input and the tool's genuine Markdown export as output, whose Issues table lists <code>missing_sharing</code> as an error and <code>retention_below_minimum</code> / <code>storage_without_backup</code> as warnings (coverage 90%, complete: no, retention: 2 years). The session is a host-validated v4 fixture built from the tools' real output, not a mockup.</sub>
 
 # dsh-dmp
 
-Current version `0.1.10`.
+Current version `0.1.11`.
 
 **A data-management plan that says where the data lives, who can touch it, and what happens after the grant ends.**
 
@@ -127,6 +126,8 @@ dsh --profile <name> --dump-config | grep dsh-dmp
 **15 tests**: scaffold (10 prompt sections), retention parsing (years, Chinese 年, months, unparseable), complete plan accepted, missing sections/retention/backup flagged, open-sharing-of-personal-data conflict, a journal publication not mistaken for open sharing, prompt-only scaffolds not counted as complete, empty dataset fields/contact treated as missing, malformed-plan and retention-override guards, tool schemas, scaffold→check→export end to end, failure branches, package contract.
 
 No benchmark is claimed: these are structural checks on a JSON document, pinned by fixtures.
+
+The README hero is now a **real tool-result-card screenshot**, <code>docs/assets/dsh-dmp-tool-card-2026-12-13.png</code>: the session fixture is built from the tool's genuine output by <code>make-session.mjs</code>, validated with the shipped v4 reader, rendered by the DSH <code>dsh-v0.3.0-rc.1</code> Web UI in an isolated <code>DSH_HOME</code>, and captured with Playwright at 1440×900 (2026-12-13; capture pipeline: <a href="https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md"><code>00-live/fleet-2026-12-13/assets/toolview-capture/README.md</code></a>). The constructed-input basis is recorded in <code>capture.json</code> under <code>input_constructed</code>/<code>input_construction</code>; the generated older hero, flow and demo images stay in <code>docs/assets/</code> for external links.
 
 ## Known limitations (v0.1)
 
