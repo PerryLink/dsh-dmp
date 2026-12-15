@@ -106,11 +106,30 @@ export const SECTION_PROMPTS: Readonly<Record<keyof PlanSections, string>> = {
 /** Parse a retention period in years from free text. */
 export function retentionYearsOf(text: string | undefined): number | undefined {
   if (text === undefined) return undefined
-  const years = /(\d{1,2})\s*(?:year|years|yr|yrs|年)/iu.exec(text)
+  const years = /(\d+)\s*(?:year|years|yr|yrs|年)/iu.exec(text)
   if (years !== null) return Number(years[1])
-  const months = /(\d{1,2})\s*(?:month|months|月)/iu.exec(text)
+  const months = /(\d+)\s*(?:month|months|月)/iu.exec(text)
   if (months !== null) return Number((Number(months[1]) / 12).toFixed(2))
   return undefined
+}
+
+/** A CJK character carries roughly as much text as a short Latin word, so weight it. */
+function contentWeight(value: string): number {
+  let weight = 0
+  for (const character of value) {
+    weight += /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(character) ? 2 : 1
+  }
+  return weight
+}
+
+/** True when the sharing text affirmatively proposes open/public sharing. */
+function claimsOpenSharing(sharing: string): boolean {
+  const sentences = sharing.split(/[.;!?。；！？\n]+/u)
+  return sentences.some((sentence) => {
+    if (!/\bopen(?:ly)?\b|\bpublic(?:ly)?\b|公开/iu.test(sentence)) return false
+    const negated = /(?:\b(?:not|never|no|without|cannot|can't|won't|isn't|aren't)\b|不|未|无|禁止|不得|不能|不会)[^.;!?。；！？]{0,60}(?:\bopen(?:ly)?\b|\bpublic(?:ly)?\b|公开)/iu.test(sentence)
+    return !negated
+  })
 }
 
 /**
@@ -121,7 +140,7 @@ export function retentionYearsOf(text: string | undefined): number | undefined {
 function filledSection(key: keyof PlanSections, value: string | undefined): boolean {
   if (value === undefined) return false
   const trimmed = value.trim()
-  return trimmed.length >= 10 && trimmed !== SECTION_PROMPTS[key]
+  return contentWeight(trimmed) >= 10 && trimmed !== SECTION_PROMPTS[key]
 }
 
 /** True for a non-empty string (empty strings do not satisfy a field). */
@@ -161,7 +180,7 @@ export function checkPlan(plan: DmpPlan, options: { minRetentionYears?: number }
     if (!filledSection('legal', plan.sections.legal)) issues.push({ code: 'personal_data_without_legal', severity: 'error', detail: 'personal data is listed but no legal/ethics basis is given', suggestion: SECTION_PROMPTS.legal })
     const sharing = (plan.sections.sharing ?? '').toLowerCase()
     // `public` must be a word: "publication in a journal" is not open sharing.
-    if (/\bopen(?:ly)?\b|\bpublic(?:ly)?\b|公开/iu.test(sharing) && !/de-identif|anonym|pseudonym|aggregat|access control|restricted|受控|去标识|匿名/iu.test(sharing)) {
+    if (claimsOpenSharing(sharing) && !/de-identif|anonym|pseudonym|aggregat|access control|restricted|受控|去标识|匿名/iu.test(sharing)) {
       issues.push({ code: 'open_sharing_of_personal_data', severity: 'error', detail: 'the plan proposes open sharing but lists personal data without de-identification or a restricted-access route', suggestion: 'share only de-identified data openly; use a controlled-access repository for personal data' })
     }
   }

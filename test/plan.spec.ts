@@ -43,6 +43,8 @@ describe('retention', () => {
     expect(retentionYearsOf('10 years after publication')).toBe(10)
     expect(retentionYearsOf('保留 5 年')).toBe(5)
     expect(retentionYearsOf('18 months')).toBe(1.5)
+    expect(retentionYearsOf('100 years after publication')).toBe(100)
+    expect(retentionYearsOf('120 months')).toBe(10)
     expect(retentionYearsOf('forever')).toBeUndefined()
   })
 })
@@ -111,6 +113,27 @@ describe('check', () => {
     }
     const result = checkPlan(withPersonal)
     expect(result.issues.some(issue => issue.code === 'open_sharing_of_personal_data' && issue.severity === 'error')).toBe(true)
+  })
+
+  it('does not read a negated public-sharing statement as open sharing', () => {
+    const plan = completePlan()
+    const personal: DmpPlan = {
+      ...plan,
+      datasets: [{ ...plan.datasets![0]!, containsPersonalData: true }],
+      sections: { ...plan.sections, sharing: 'Data will not be shared publicly.' },
+    }
+    expect(checkPlan(personal).issues.map(issue => issue.code)).not.toContain('open_sharing_of_personal_data')
+    const mixed: DmpPlan = {
+      ...personal,
+      sections: { ...plan.sections, sharing: 'Data will not be shared publicly; raw data will be shared openly.' },
+    }
+    expect(checkPlan(mixed).issues.map(issue => issue.code)).toContain('open_sharing_of_personal_data')
+  })
+
+  it('accepts a concise Chinese section as filled', () => {
+    const plan = completePlan()
+    const chinese: DmpPlan = { ...plan, sections: { ...plan.sections, costs: '经费由课题组承担' } }
+    expect(checkPlan(chinese).issues.map(issue => issue.code)).not.toContain('missing_costs')
   })
 
   it('flags datasets without repository or license and a missing contact', () => {

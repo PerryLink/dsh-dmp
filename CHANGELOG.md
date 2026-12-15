@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.12] - 2026-12-15
+
+### Fixed
+
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies aligned to the 0.3 line.
+
 ### Fixed
 
 - Docs: the version line now matches `package.json` (0.1.10). The main README still declared 0.1.9 (with a Chinese phrase in the English README) and only the main README carried a version line; all five now state 0.1.10 in their own language. No code/API change.
