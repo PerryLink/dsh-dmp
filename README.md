@@ -6,7 +6,7 @@
 
 # dsh-dmp
 
-Current version `0.1.13`.
+Current version `0.1.14`.
 
 **A data-management plan that says where the data lives, who can touch it, and what happens after the grant ends.**
 
