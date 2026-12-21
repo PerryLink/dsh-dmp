@@ -3,7 +3,7 @@
 # Every key below is a Config field (Schemastery schema); invalid values fail the
 # profile load loudly. Pure local documents: no network, no file writes.
 - insert:
-    - id: dsh-dmp
+    - id: perrylink-dmp
       name: dsh-dmp
       config:
         enabled: true
