@@ -1,6 +1,6 @@
 {
   "name": "dsh-dmp",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "description": "Data-management-plan tooling for DeepSeek Harness: 10-section scaffold with prompts, completeness/consistency checks (PII, sharing conflicts, retention, backup, license/DOI), and Markdown/JSON/SARIF export. Internal consistency checks only; offline, read-only.",
   "author": "PerryLink contributors",
   "repository": {

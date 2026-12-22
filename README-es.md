@@ -6,7 +6,7 @@
 
 # dsh-dmp
 
-Versión actual `0.1.16`.
+Versión actual `0.1.17`.
 
 **Un plan de gestión de datos que dice dónde viven los datos, quién puede tocarlos y qué pasa cuando termina la subvención.**
 
