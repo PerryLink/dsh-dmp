@@ -23,6 +23,10 @@ Versión actual `0.1.16`.
 
 ---
 
+<!-- automd:npm-downloads -->
+> Descargas acumuladas en npm: **3,132** (2026-11-08 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-11-08:2026-12-21/dsh-dmp); conteo bruto de npm incl. CI/espejos/bots)
+<!-- /automd:npm-downloads -->
+
 ## Qué hace
 
 - **`dmp_scaffold`** — devuelve las diez secciones (descripción de los datos, recogida, documentación, almacenamiento/copia de seguridad, seguridad, compartición, retención, roles, base legal, costes) rellenas con **indicaciones**, no con contenido inventado del proyecto, más entradas opcionales de conjuntos de datos.
@@ -105,10 +109,7 @@ dsh --profile <name> --dump-config | grep dsh-dmp
 
 ## Configuración
 
-| Clave | Predeterminado | Significado |
-|---|---|---|
-| `enabled` | `true` | `false` no monta nada |
-| `minRetentionYears` | `5` | valor predeterminado del andamiaje para la comprobación de retención — **no** es una regla del financiador |
+Los umbrales del período de retención, los campos obligatorios y los esquemas de parámetros de herramientas están documentados en [docs/configuration.md](docs/configuration.md).
 
 ## Límites de seguridad
 

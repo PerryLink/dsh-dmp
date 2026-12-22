@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "DMP",
-    "description": "A data-management plan that says where the data lives, who can touch it, and what happens after the grant ends."
+    "description": "A data-management plan that says where the data lives, who can touch it, and what happens after the grant ends.",
+    "detail": "Provides offline, read-only dmp_scaffold, dmp_check, and dmp_export tools covering a ten-section prompt scaffold, completeness/consistency checks, and Markdown/JSON/SARIF 2.1.0 export."
   }
 }
