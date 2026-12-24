@@ -61,7 +61,7 @@ Retention-period thresholds, required fields, and tool parameter schemas are doc
 ## Compatibility
 
 <!-- automd:compat -->
-DeepSeek Harness `>= 0.3.0-rc.1` · Node.js `^22.19.0 || >=24.9.0` · OS: Windows / macOS / Linux · License: Apache-2.0
+DeepSeek Harness `>=0.4.0-alpha.1` · Node.js `^22.19.0 || >=24.9.0` · OS: Windows / macOS / Linux · License: Apache-2.0
 <!-- automd:compat -->
 
 ## Extensions & Advanced Usage
