@@ -103,6 +103,8 @@ Versión actual `0.1.18`.
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-dmp
 dsh --profile <name> --dump-config | grep dsh-dmp
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-dmp
 ```
 
 > **Nota de peer para toda la familia:** `dsh-research-core` se declara como peer para un contrato de instalación único y uniforme en toda la familia de investigación, aunque este paquete no lo importe en tiempo de ejecución.

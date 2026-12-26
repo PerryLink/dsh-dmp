@@ -24,7 +24,7 @@ Install into your DeepSeek Harness profile:
 dsh plugin --profile <name> add dsh-research-core dsh-dmp
 ```
 
-Call `dmp_scaffold` to generate a 10-section prompt template, run `dmp_check` on your filled plan to catch missing fields or policy contradictions, and use `dmp_export` to produce a paste-ready Markdown document with an issues summary.
+Try a first prompt in chat: `Use dmp_scaffold to generate a 10-section DMP template for my clinical imaging study`, then audit your filled draft with `dmp_check` and export a paste-ready Markdown document with `dmp_export`.
 
 ## Core Capabilities
 

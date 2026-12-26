@@ -24,7 +24,7 @@
 dsh plugin --profile <name> add dsh-research-core dsh-dmp
 ```
 
-先调用 `dmp_scaffold` 获取十段式提示模板，填入真实项目信息后运行 `dmp_check` 排查遗漏与政策冲突，最后用 `dmp_export` 导出规范的 Markdown 文档与问题清单。
+安装后在对话中直接试一句：`用 dmp_scaffold 为我的临床影像研究生成十段式 DMP 撰写模板`，填入真实课题信息后运行 `dmp_check` 排查遗漏与政策冲突，最后用 `dmp_export` 导出规范 Markdown 文档。
 
 ## 核心能力
 

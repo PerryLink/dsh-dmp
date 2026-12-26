@@ -103,6 +103,8 @@
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-dmp
 dsh --profile <name> --dump-config | grep dsh-dmp
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-dmp
 ```
 
 > **पूरी family के लिए peer नोट:** `dsh-research-core` को पूरी शोध-परिवार में एक ही, एकरूप इंस्टॉल अनुबंध के लिए peer घोषित किया गया है, भले ही यह पैकेज रनटाइम पर उसे import नहीं करता।
