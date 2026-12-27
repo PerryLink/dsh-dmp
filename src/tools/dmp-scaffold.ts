@@ -29,6 +29,7 @@ export function makeDmpScaffoldTool() {
       '',
       'Returns the ten sections (data description, collection, documentation, storage/backup, security, sharing, retention, roles, legal basis, costs) filled with PROMPTS — not invented project content — plus optional dataset entries. Fill the strings, then run dmp_check.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       title: { type: 'string', description: 'Project title.' },
       funder: { type: 'string' },
@@ -45,7 +46,8 @@ export function makeDmpScaffoldTool() {
         return [{ type: 'text', text: `dmp_scaffold: "${result.plan.project.title}" — ${Object.keys(result.plan.sections).length} section prompts ready; fill them and run dmp_check.` }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'dmp_scaffold cancelled' } }
       if (typeof args !== 'object' || args === null) {
         return { ok: false as const, error: { code: 'INVALID_INPUT', message: 'pass an object with optional title/funder/datasets fields' } }
       }

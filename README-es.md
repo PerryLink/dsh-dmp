@@ -12,7 +12,7 @@ Versión actual `0.1.18`.
 
 *Andamiaje de diez secciones con indicaciones, comprobaciones de completitud y coherencia (datos personales frente a compartir en abierto, retención mínima, copia de seguridad, repositorio/licencia/DOI), y una exportación Markdown que puedes pegar en el formulario del financiador.*
 
-Última verificación: DeepSeek Harness `dsh-v0.4.0-alpha.1` (2026-12-24).
+Última verificación: DeepSeek Harness `dsh-v0.4.0-rc.1` (2026-12-24).
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -95,7 +95,7 @@ Versión actual `0.1.18`.
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.4.0-alpha.1`** (verificado 2026-12-18); peer `>=0.4.0-alpha.1 <0.2.0 \|\| >=0.4.0-alpha.1 <0.2.0 \|\| >=0.4.0-alpha.1 <0.2.0 \|\| >=0.4.0-alpha.1 <0.2.0 \|\| >=0.4.0-alpha.1 <0.5.0-0 \|\| >=0.4.0-alpha.1 <0.5.0-0 \|\| >=0.4.0-alpha.1 <0.5.0-0 \|\| >=0.4.0-alpha.1 <0.5.0-0 \|\| >=0.4.0-alpha.1 <0.5.0-0` |
+| DeepSeek Harness | **`dsh-v0.4.0-rc.1`** (verificado 2026-12-18); peer `>=0.4.0-rc.1 <0.2.0 \|\| >=0.4.0-rc.1 <0.2.0 \|\| >=0.4.0-rc.1 <0.2.0 \|\| >=0.4.0-rc.1 <0.2.0 \|\| >=0.4.0-rc.1 <0.5.0-0 \|\| >=0.4.0-rc.1 <0.5.0-0 \|\| >=0.4.0-rc.1 <0.5.0-0 \|\| >=0.4.0-rc.1 <0.5.0-0 \|\| >=0.4.0-rc.1 <0.5.0-0` |
 | Node | `^22.19.0 \|\| >=24.9.0` (probado en `24.22.1`), solo ESM |
 | Peers | `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 \|\| ~4.2.0-alpha.4`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 \|\| ~3.20.0-alpha.4` |
 | Dependencias en tiempo de ejecución | **cero** |

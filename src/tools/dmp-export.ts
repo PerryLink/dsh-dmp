@@ -35,6 +35,7 @@ export function makeDmpExportTool(config: ResolvedConfig) {
       '',
       'The Markdown contains the identity block, the dataset table, all ten sections and the issue table. It repeats that checks are completeness/consistency checks, not funder certification.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       plan: { type: 'json', required: true, description: 'The plan object.' },
       minRetentionYears: { type: 'number', description: 'Override the configured minimum retention.' },
@@ -47,7 +48,8 @@ export function makeDmpExportTool(config: ResolvedConfig) {
         return [{ type: 'text', text: result.markdown }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'dmp_export cancelled' } }
       if (typeof args !== 'object' || args === null) {
         return { ok: false as const, error: { code: 'INVALID_INPUT', message: 'pass the plan object' } }
       }

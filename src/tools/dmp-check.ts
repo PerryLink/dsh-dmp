@@ -31,6 +31,7 @@ export function makeDmpCheckTool(config: ResolvedConfig) {
       '',
       'Flags missing sections, datasets without repository/license/DOI, personal data without security or legal basis, open sharing of personal data without de-identification, retention below the configured minimum (default 5 years — verify the funder), and storage without backup. It does not certify compliance with any funder template.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       plan: { type: 'json', required: true, description: 'The plan object (from dmp_scaffold, after editing).' },
       minRetentionYears: { type: 'number', description: 'Override the configured minimum retention.' },
@@ -44,7 +45,8 @@ export function makeDmpCheckTool(config: ResolvedConfig) {
         return [{ type: 'text', text: `dmp_check: ${result.check.complete ? 'complete' : 'incomplete'}; coverage ${(result.check.coverage * 100).toFixed(0)}%; ${errors} error(s), ${result.check.issues.length - errors} warning/info` }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'dmp_check cancelled' } }
       if (typeof args !== 'object' || args === null) {
         return { ok: false as const, error: { code: 'INVALID_INPUT', message: 'pass the plan object from dmp_scaffold' } }
       }
