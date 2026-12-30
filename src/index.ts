@@ -13,6 +13,7 @@ import { Config, resolveConfig, type Config as ConfigShape } from './config.ts'
 import { makeDmpCheckTool } from './tools/dmp-check.ts'
 import { makeDmpExportTool } from './tools/dmp-export.ts'
 import { makeDmpScaffoldTool } from './tools/dmp-scaffold.ts'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 /** Cordis plugin name. */
 export const name = 'dmp'
@@ -37,8 +38,7 @@ export { makeDmpExportTool } from './tools/dmp-export.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
-  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  if (fiber?.isDisposed || fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('dmp')
   if (!resolved.enabled) {
