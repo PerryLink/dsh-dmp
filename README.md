@@ -1,12 +1,10 @@
 # dsh-dmp
 
-[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+English | [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 **Draft, audit, and export 10-section research Data Management Plans (DMPs) with consistency checks and SARIF 2.1.0 diagnostics.**
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
-
-[简体中文](README-zh.md)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933?style=flat-square&labelColor=2B3245)](package.json)
 
 ![dsh-dmp real tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-dmp-tool-card-2026-12-13.png)
 
@@ -15,9 +13,9 @@
 <!-- /automd:npm-downloads -->
 
 
-### 装完后第一句试试
+### Try This First
 
-> 使用 dsh-dmp 对当前工作区执行一次快速检查并输出结构化摘要。
+> Use `dmp_scaffold` to generate a 10-section DMP template, audit your filled draft with `dmp_check`, and export Markdown/SARIF with `dmp_export`.
 
 ## Overview
 
@@ -68,8 +66,8 @@ Retention-period thresholds, required fields, and tool parameter schemas are doc
 ## Compatibility
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1` · Node.js `^22.19.0 || >=24.9.0` · OS: Windows / macOS / Linux · License: Apache-2.0
-<!-- automd:compat -->
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode) · Node.js `^24.22.3 || >=26.13.1` · OS: Windows / macOS / Linux · License: Apache-2.0
+<!-- /automd:compat -->
 
 ## Extensions & Advanced Usage
 
@@ -102,3 +100,4 @@ Licensed under the [Apache-2.0 License](LICENSE). Community plugin, not affiliat
 ### 从 DSH Desktop 市场安装
 
 所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+<!-- /automd:footer -->
